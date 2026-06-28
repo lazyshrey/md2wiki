@@ -1,6 +1,6 @@
 {
   "name": "md2wiki",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "description": "Convert Markdown to MediaWiki Wikitext with SUL sandbox publishing.",
   "author": "lazyshrey",
   "repository": {
