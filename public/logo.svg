@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" width="160" height="40">
+  <!-- Stylesheet to import Outfit Google Font -->
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700&amp;display=swap');
+      .logo-text {
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        fill: #1c1917; /* stone-900 */
+      }
+      .highlight {
+        fill: #059669; /* emerald-600 */
+      }
+    </style>
+  </defs>
+  <!-- Text Element -->
+  <text x="10" y="30" class="logo-text">md<tspan class="highlight">2</tspan>wiki</text>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "name": "md2wiki",
+  "title": "md2wiki",
+  "description": "Convert Markdown documents to MediaWiki Wikitext format in real-time. Features direct publishing to the user's Wikipedia Sandbox via SUL OAuth 2.0 and GitHub/GitLab README importing.",
+  "url": "https://md2wiki.toolforge.org/",
+  "repository": "https://github.com/5aprilshrey/md2wiki",
+  "license": "MIT",
+  "author": "md2wiki contributors",
+  "user_docs_url": [
+    {
+      "url": "https://meta.wikimedia.org/wiki/Tool:md2wiki",
+      "language": "en"
+    }
+  ],
+  "keywords": [
+    "markdown",
+    "wikitext",
+    "mediawiki",
+    "wikipedia",
+    "converter",
+    "sandbox",
+    "parser"
+  ]
+}
