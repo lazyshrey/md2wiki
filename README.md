@@ -12,6 +12,9 @@
     <img src="https://img.shields.io/badge/Stack-Next.js%2015%20%7C%20Tailwind%20v4-emerald?style=for-the-badge" alt="Stack" />
     <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License" />
     <img src="https://img.shields.io/badge/Platform-Wikimedia%20Toolforge-violet?style=for-the-badge" alt="Platform" />
+    <a href="https://discord.com/invite/ZVCB8EnRX2" target="_blank">
+      <img src="https://img.shields.io/badge/Discord-Lazy%20Devs-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Discord" />
+    </a>
   </div>
 
   <br />

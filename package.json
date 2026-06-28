@@ -1,8 +1,12 @@
 {
   "name": "md2wiki",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Convert Markdown to MediaWiki Wikitext with SUL sandbox publishing.",
   "author": "lazyshrey",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lazyshrey/md2wiki.git"
+  },
   "type": "module",
   "main": "./dist/parser.js",
   "types": "./dist/parser.d.ts",
