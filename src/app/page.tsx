@@ -52,6 +52,52 @@ export default function EditorPage() {
   // Toast / Copy notification
   const [copied, setCopied] = useState<boolean>(false);
 
+  // Active Tab for mobile viewports
+  const [activeTab, setActiveTab] = useState<'editor' | 'preview'>('editor');
+
+  // Slidable Divider Panel Resizing
+  const [leftWidth, setLeftWidth] = useState<number>(50);
+  const [isResizing, setIsResizing] = useState<boolean>(false);
+  const [isDesktop, setIsDesktop] = useState<boolean>(false);
+
+  useEffect(() => {
+    setIsDesktop(window.innerWidth >= 768);
+    const handleResize = () => setIsDesktop(window.innerWidth >= 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsResizing(true);
+  };
+
+  useEffect(() => {
+    if (!isResizing) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const mainElement = document.getElementById('workspace-main');
+      if (!mainElement) return;
+      const rect = mainElement.getBoundingClientRect();
+      const relativeX = e.clientX - rect.left;
+      const percentage = (relativeX / rect.width) * 100;
+      const constrained = Math.max(20, Math.min(80, percentage));
+      setLeftWidth(constrained);
+    };
+
+    const handleMouseUp = () => {
+      setIsResizing(false);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', handleMouseUp);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isResizing]);
+
   // Real-time conversion
   useEffect(() => {
     try {
@@ -246,17 +292,19 @@ function translate() {
   const wikiStats = getStats(wikitext);
 
   return (
-    <div className="flex flex-col h-full overflow-hidden bg-stone-100 text-stone-900">
+    <div className={`flex flex-col h-full overflow-hidden bg-stone-100 text-stone-900 ${isResizing ? 'select-none cursor-col-resize' : ''}`}>
       {/* Top Header */}
-      <header className="h-16 border-b border-stone-200 bg-white px-6 flex items-center justify-between z-10 shrink-0 shadow-sm">
-        <Link href="/" className="flex items-center">
-          <img src="/logo.svg" alt="md2wiki logo" className="h-7 select-none" />
+      <header className="min-h-16 md:h-16 border-b border-stone-200 bg-white px-4 md:px-6 py-3 md:py-0 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-0 z-10 shrink-0 shadow-sm">
+        <Link href="/" className="flex items-center select-none">
+          <span className="font-bold text-lg tracking-tight text-stone-900">
+            md<span className="text-emerald-600">2</span>wiki
+          </span>
         </Link>
 
         {/* Target Wiki Selector + SUL login */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 w-full sm:w-auto">
           <div className="flex items-center gap-2">
-            <span className="text-xs text-stone-500 font-semibold">Target Wiki:</span>
+            <span className="text-xs text-stone-500 font-semibold hidden xs:inline">Target Wiki:</span>
             <select
               value={targetWiki}
               onChange={(e) => setTargetWiki(e.target.value)}
@@ -270,7 +318,7 @@ function translate() {
             </select>
           </div>
 
-          <div className="h-4 w-px bg-stone-200" />
+          <div className="h-4 w-px bg-stone-200 hidden sm:block" />
 
           {/* User SUL Authenticator */}
           <div className="flex items-center">
@@ -280,12 +328,12 @@ function translate() {
                 <span>Verifying...</span>
               </div>
             ) : user ? (
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2 bg-stone-50 border border-stone-200 pl-2 pr-3 py-1 rounded text-xs">
-                  <IconUser className="h-3.5 w-3.5 text-emerald-600" />
-                  <span className="text-stone-700 font-semibold">{user.username}</span>
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div className="flex items-center gap-1.5 sm:gap-2 bg-stone-50 border border-stone-200 pl-2 pr-3 py-1 rounded text-xs max-w-[150px] sm:max-w-none">
+                  <IconUser className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                  <span className="text-stone-700 font-semibold truncate">{user.username}</span>
                   {user.isMock && (
-                    <span className="text-[9px] font-mono bg-stone-200 text-stone-500 px-1 py-0.2 rounded font-bold">
+                    <span className="text-[9px] font-mono bg-stone-200 text-stone-500 px-1 py-0.2 rounded font-bold shrink-0">
                       Mock
                     </span>
                   )}
@@ -293,7 +341,7 @@ function translate() {
                 <button
                   onClick={handleLogout}
                   title="Logout"
-                  className="p-1.5 rounded text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                  className="p-1.5 rounded text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0"
                 >
                   <IconLogout className="h-4 w-4" />
                 </button>
@@ -301,7 +349,7 @@ function translate() {
             ) : (
               <a
                 href="/api/auth/login"
-                className="inline-flex items-center gap-2 bg-stone-900 text-white hover:bg-stone-800 text-xs font-semibold px-3.5 py-1.5 rounded shadow-sm transition-all duration-200"
+                className="inline-flex items-center gap-2 bg-stone-900 text-white hover:bg-stone-800 text-xs font-semibold px-3.5 py-1.5 rounded shadow-sm transition-all duration-200 whitespace-nowrap"
               >
                 Sign In with Wikimedia
               </a>
@@ -310,10 +358,39 @@ function translate() {
         </div>
       </header>
 
+      {/* Mobile Tab Switcher */}
+      <div className="md:hidden flex border-b border-stone-200 bg-white shrink-0">
+        <button
+          type="button"
+          onClick={() => setActiveTab('editor')}
+          className={`flex-1 py-3 text-center text-xs font-bold border-b-2 transition-all ${
+            activeTab === 'editor'
+              ? 'border-emerald-600 text-emerald-600 bg-stone-50/50'
+              : 'border-transparent text-stone-500 hover:text-stone-700 bg-white'
+          }`}
+        >
+          Markdown Editor
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('preview')}
+          className={`flex-1 py-3 text-center text-xs font-bold border-b-2 transition-all ${
+            activeTab === 'preview'
+              ? 'border-emerald-600 text-emerald-600 bg-stone-50/50'
+              : 'border-transparent text-stone-500 hover:text-stone-700 bg-white'
+          }`}
+        >
+          Wikitext Output
+        </button>
+      </div>
+
       {/* Split Workspace */}
-      <main className="flex-1 flex overflow-hidden bg-stone-50">
+      <main id="workspace-main" className="flex-1 flex flex-col md:flex-row overflow-hidden bg-stone-50">
         {/* Left Section - Markdown Source */}
-        <section className="flex-1 flex flex-col border-r border-stone-200 h-full overflow-hidden">
+        <section
+          style={isDesktop ? { width: `${leftWidth}%` } : undefined}
+          className={`flex-col border-r border-stone-200 h-full overflow-hidden shrink-0 grow-0 ${activeTab === 'editor' ? 'flex w-full' : 'hidden md:flex'}`}
+        >
           {/* Toolbar */}
           <div className="h-12 border-b border-stone-200 bg-stone-100/50 px-4 flex items-center justify-between shrink-0">
             <span className="text-xs uppercase font-mono tracking-wider text-stone-500 font-bold">
@@ -395,8 +472,26 @@ function translate() {
           </div>
         </section>
 
+        {/* Slidable Divider (Desktop Only) */}
+        <div
+          onMouseDown={handleMouseDown}
+          className={`hidden md:flex w-1 hover:w-1.5 bg-stone-200 hover:bg-emerald-500 cursor-col-resize transition-all duration-150 relative items-center justify-center select-none shrink-0 ${
+            isResizing ? 'bg-emerald-500 w-1.5' : ''
+          }`}
+          title="Drag to resize panels"
+        >
+          {/* Grip indicator */}
+          <div className="absolute flex gap-0.5 pointer-events-none">
+            <div className={`w-[1px] h-4 bg-stone-400 ${isResizing ? 'bg-white' : ''}`} />
+            <div className={`w-[1px] h-4 bg-stone-400 ${isResizing ? 'bg-white' : ''}`} />
+          </div>
+        </div>
+
         {/* Right Section - Wikitext Output */}
-        <section className="flex-1 flex flex-col h-full overflow-hidden">
+        <section
+          style={isDesktop ? { width: `${100 - leftWidth}%` } : undefined}
+          className={`flex-col h-full overflow-hidden shrink-0 grow-0 ${activeTab === 'preview' ? 'flex w-full' : 'hidden md:flex'}`}
+        >
           {/* Toolbar */}
           <div className="h-12 border-b border-stone-200 bg-stone-100/50 px-4 flex items-center justify-between shrink-0">
             <span className="text-xs uppercase font-mono tracking-wider text-stone-500 font-bold">
@@ -438,7 +533,7 @@ function translate() {
           </div>
 
           {/* Options Panel */}
-          <div className="bg-stone-100/20 border-b border-stone-200 p-3 shrink-0 flex gap-6">
+          <div className="bg-stone-100/20 border-b border-stone-200 p-3 shrink-0 flex flex-col sm:flex-row gap-3 sm:gap-6">
             <label className="flex items-center gap-2.5 cursor-pointer select-none">
               <input
                 type="checkbox"
@@ -526,7 +621,7 @@ function translate() {
       </main>
 
       {/* Branded Footer with Legal Pages */}
-      <footer className="h-10 border-t border-stone-200 bg-white px-6 flex items-center justify-between text-xs text-stone-500 shrink-0 select-none shadow-sm z-10">
+      <footer className="min-h-10 md:h-10 border-t border-stone-200 bg-white px-4 md:px-6 py-2.5 md:py-0 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-0 text-[10px] sm:text-xs text-stone-500 shrink-0 select-none shadow-sm z-10">
         <span>© 2026 md2wiki contributors · Hosted on Wikimedia Toolforge</span>
         <div className="flex gap-4">
           <a href="/about" className="hover:text-emerald-600 transition-colors font-medium">About</a>

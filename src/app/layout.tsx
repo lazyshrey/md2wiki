@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'md2wiki - Markdown to MediaWiki Wikitext Converter',
   description: 'Convert Markdown to MediaWiki Wikitext format in real-time. Features direct publishing to Wikipedia Sandbox via SUL OAuth 2.0 and GitHub/GitLab README importing.',
   icons: {
-    icon: '/logo.svg',
+    icon: '/favicon.svg',
   },
   openGraph: {
     type: 'website',

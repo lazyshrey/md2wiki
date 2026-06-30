@@ -41,6 +41,28 @@ export default function AboutPage() {
         <p>
           This service is hosted on the Wikimedia Toolforge infrastructure (<code>toolforge.org</code>) and is managed by the Wikimedia community. The tool is completely stateless and does not record or store your Wikipedia password, credentials, or personal draft data. Your access token is stored securely in an encrypted browser cookie and is used solely to authenticate your edits to your sandbox page.
         </p>
+
+        <h2 className="text-lg font-bold text-stone-800 pt-4">Links & Credits</h2>
+        <p>
+          Developed by <a href="https://meta.wikimedia.org/wiki/User:LazyShrey" target="_blank" rel="noopener noreferrer" className="text-emerald-600 hover:underline font-semibold">LazyShrey</a>.
+        </p>
+        <div className="flex gap-4 pt-2 text-sm">
+          <a
+            href="https://github.com/lazyshrey/md2wiki"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-stone-500 hover:text-emerald-600 font-medium transition-colors hover:underline"
+          >
+            GitHub Repository
+          </a>
+          <span className="text-stone-300">|</span>
+          <a
+            href="https://md2wiki.toolforge.org"
+            className="text-stone-500 hover:text-emerald-600 font-medium transition-colors hover:underline"
+          >
+            md2wiki Tool Page
+          </a>
+        </div>
       </div>
     </div>
   );
