@@ -1,6 +1,7 @@
+#!/usr/bin/env node
 import fs from 'fs';
 import path from 'path';
-import { markdownToWikitext } from './parser';
+import { markdownToWikitext } from './parser.js';
 
 function main() {
   const filePath = process.argv[2];
